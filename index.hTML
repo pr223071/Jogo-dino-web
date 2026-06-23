@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dino Quick Sort</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <header class="hero">
+    <div>
+      <p class="eyebrow">Algoritmos e Estruturas de Dados</p>
+      <h1>Dino Quick Sort</h1>
+      <p class="hero-text">
+        Um jogo inspirado no dinossauro do navegador, com ranking ordenado manualmente pelo algoritmo Quick Sort.
+      </p>
+    </div>
+
+    <div class="hero-summary" aria-label="Resumo do projeto">
+      <span>Jogo em Canvas</span>
+      <span>Ranking Top 10</span>
+      <span>Quick Sort manual</span>
+    </div>
+  </header>
+
+  <main>
+    <section class="main-layout" aria-label="Jogo e ranking">
+      <div class="game-area">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Área principal</p>
+            <h2>Desvie dos obstáculos</h2>
+          </div>
+          <span class="live-pill">Em tempo real</span>
+        </div>
+
+        <div class="canvas-wrapper">
+          <canvas id="gameCanvas" width="800" height="260"></canvas>
+
+          <div id="overlay">
+            <h2>GAME OVER</h2>
+            <p class="final-score" id="overlayScore"></p>
+            <p class="overlay-hint">Pressione espaço, seta para cima ou clique em reiniciar.</p>
+          </div>
+        </div>
+
+        <div class="status-bar">
+          <span>
+            <span class="label">Pontuação</span>
+            <span class="value" id="scoreBar">0</span>
+          </span>
+          <span>
+            <span class="label">Velocidade</span>
+            <span class="value" id="speedBar">1.0×</span>
+          </span>
+          <span>
+            <span class="label">Recorde</span>
+            <span class="value" id="bestBar">0</span>
+          </span>
+        </div>
+
+        <div class="controls">
+          <button class="btn btn-primary" id="restartBtn" type="button">▶ Reiniciar</button>
+          <button class="btn btn-secondary" id="clearBtn" type="button">Limpar ranking</button>
+          <button class="btn btn-danger" id="diorginisBtn" type="button">Modo Diorginis</button>
+        </div>
+
+        <p class="key-hint">
+          Pressione <kbd>Espaço</kbd> ou <kbd>↑</kbd> para pular. No celular, toque na tela.
+        </p>
+      </div>
+
+      <aside class="side-panel" aria-label="Painel de pontuação">
+        <div class="card score-card">
+          <p class="eyebrow">Pontuação atual</p>
+          <div id="score">0</div>
+        </div>
+
+        <div class="card">
+          <div class="card-title-row">
+            <h2>Ranking Top 10</h2>
+            <span class="mini-tag">localStorage</span>
+          </div>
+          <ol id="ranking"></ol>
+        </div>
+
+        <div class="card">
+          <h2>Estatísticas</h2>
+          <div class="stats-grid">
+            <div>
+              <span class="stat-label">Estrutura</span>
+              <strong>Array</strong>
+            </div>
+            <div>
+              <span class="stat-label">Ordenação</span>
+              <strong>Quick Sort</strong>
+            </div>
+            <div>
+              <span class="stat-label">Exibição</span>
+              <strong>Top 10</strong>
+            </div>
+            <div>
+              <span class="stat-label">Persistência</span>
+              <strong>Navegador</strong>
+            </div>
+          </div>
+        </div>
+      </aside>
+    </section>
+
+    <section class="info-grid" aria-label="Informações acadêmicas do projeto">
+      <article class="info-block">
+        <p class="eyebrow">Objetivo</p>
+        <h2>O que o projeto demonstra</h2>
+        <p>
+          O jogo registra cada pontuação final, armazena os valores em um array e aplica Quick Sort para ordenar o ranking.
+          Assim, o projeto une lógica de programação, manipulação do DOM, Canvas, eventos e armazenamento local.
+        </p>
+      </article>
+
+      <article class="info-block">
+        <p class="eyebrow">Regras</p>
+        <h2>Como funciona o jogo</h2>
+        <ul class="clean-list">
+          <li>O jogador pula para desviar dos obstáculos.</li>
+          <li>A pontuação aumenta enquanto o personagem permanece vivo.</li>
+          <li>Ao colidir, a pontuação é salva automaticamente no ranking.</li>
+          <li>O ranking mostra as 10 maiores pontuações.</li>
+        </ul>
+      </article>
+    </section>
+
+    <section class="algorithm-section" aria-label="Explicação do Quick Sort">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">Algoritmo aplicado</p>
+          <h2>Quick Sort no ranking</h2>
+        </div>
+        <div class="complexity-badges">
+          <span class="badge badge-green">Melhor: O(n log n)</span>
+          <span class="badge badge-yellow">Médio: O(n log n)</span>
+          <span class="badge badge-red">Pior: O(n²)</span>
+        </div>
+      </div>
+
+      <div class="algorithm-layout">
+        <div class="flow-steps">
+          <div class="flow-step">
+            <span>1</span>
+            <p>A pontuação final é adicionada ao array.</p>
+          </div>
+          <div class="flow-step">
+            <span>2</span>
+            <p>O Quick Sort escolhe um pivô e particiona os valores.</p>
+          </div>
+          <div class="flow-step">
+            <span>3</span>
+            <p>As partes menores são ordenadas recursivamente.</p>
+          </div>
+          <div class="flow-step">
+            <span>4</span>
+            <p>O ranking exibe os maiores resultados no Top 10.</p>
+          </div>
+        </div>s
+
+        <div class="qs-code">
+          <span class="cm">// Particionamento usando o esquema de Lomuto</span><br>
+          <span class="kw">function</span> <span class="fn">partition</span>(arr, low, high) {<br>
+          &nbsp;&nbsp;<span class="kw">const</span> pivot = arr[high];<br>
+          &nbsp;&nbsp;<span class="kw">let</span> smallerIndex = low - <span class="num">1</span>;<br><br>
+          &nbsp;&nbsp;<span class="kw">for</span> (<span class="kw">let</span> currentIndex = low; currentIndex &lt; high; currentIndex++) {<br>
+          &nbsp;&nbsp;&nbsp;&nbsp;<span class="kw">if</span> (arr[currentIndex] &lt;= pivot) {<br>
+          &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;smallerIndex++;<br>
+          &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[arr[smallerIndex], arr[currentIndex]] = [arr[currentIndex], arr[smallerIndex]];<br>
+          &nbsp;&nbsp;&nbsp;&nbsp;}<br>
+          &nbsp;&nbsp;}<br><br>
+          &nbsp;&nbsp;[arr[smallerIndex + <span class="num">1</span>], arr[high]] = [arr[high], arr[smallerIndex + <span class="num">1</span>]];<br>
+          &nbsp;&nbsp;<span class="kw">return</span> smallerIndex + <span class="num">1</span>;<br>
+          }
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    Trabalho acadêmico | Algoritmos e Estruturas de Dados | Quick Sort implementado manualmente em JavaScript
+  </footer>
+
+  <script src="js/quicksort.js"></script>
+  <script src="js/ranking.js"></script>
+  <script src="js/game.js"></script>
+</body>
+</html>
